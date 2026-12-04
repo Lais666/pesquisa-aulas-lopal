@@ -2,7 +2,7 @@
 
 **Conhecimentos:** 3.4.1 if simples · 3.4.2 if/else · 3.4.3 if/elif/else e aninhado · 1.2.2 seleção
 **Ambiente:** DEV CODE · projeto Colab · **Capacidades:** 2, 8 · Socioemocional: inteligência emocional
-**Deck:** `slides/aula-05/index.html` (21 slides) + `py.js` (mini-Python com blocos) · **Pesquisa:** `aula-05/pesquisa-codex.md`
+**Deck:** `slides/aula-05/index.html` (20 slides) + `py.js` (mini-Python com blocos) · **Pesquisa:** `aula-05/pesquisa-codex.md`
 
 ## Roteiro do deck
 | # | id | Ideia | Interação |
@@ -23,17 +23,16 @@
 | 14 | erros5 | 4 erros comuns | mensagens reais do Python 3.12 |
 | 15 | terminal | Calculadora (célula DEV CODE) | pergunta antes de rodar (if/elif/else/recuo); Tab = 4 espaços; erro mostra a linha |
 | 16 | quiz3 | Sintaxe certa | quiz |
-| 17 | impacto3 | Hora do duelo | imagem dragão |
-| 18 | pratica | Desafio único: duelo do dragão | 6 passos (constante, input, if/elif/else, magia aninhada, vida com f-string, crítico com *=); simulador jogável roda a resposta do professor |
-| 19 | relampago | 5 perguntas | pontuação |
-| 20 | recap | 3 ideias | — |
-| 21 | fim | Próxima: repetição | — |
+| 17 | pratica | Desafio único: boletim inteligente | 6 passos (comentário-título, constante MEDIA_MINIMA, input float/int, média com f-string, if/elif/else da situação, if aninhado das faltas, chefão: conceito A–D); simulador roda a resposta do professor |
+| 18 | relampago | 5 perguntas | pontuação |
+| 19 | recap | 3 ideias | — |
+| 20 | fim | Próxima: repetição | — |
 
 ## Regras do professor aplicadas
 Sem tempos · sem instalação · só termos das aulas 01–05 (laços só citados como próxima aula) · um único desafio · gancho interativo · conferido sem sobreposição.
 
 ## Testes (Chrome headless + puppeteer)
-- 21 slides sem erro de JS.
+- 20 slides sem erro de JS.
 - Porta secreta: 40 abre, 15/22/25 não abrem.
 - `if` com 35: "Leve água" e "Bom passeio!".
 - Recuo removido: IndentationError na linha 2.
@@ -42,8 +41,9 @@ Sem tempos · sem instalação · só termos das aulas 01–05 (laços só citad
 - Ordem dos `elif`: C × A.
 - Aninhado com idade 10 → "Filme não indicado".
 - Célula com 8, / e 0 → "Não dá para dividir por zero!".
-- Duelo:
-  - magia → fraco;
-  - sorte 7 → crítico e vitória;
-  - mana 5 → sem mana.
+- Boletim:
+  - 8 e 9.5 com 4 faltas → aprovado, conceito B;
+  - 10 e 10 com 12 faltas → reprovado por faltas;
+  - 5 e 6 → recuperação;
+  - 2 e 3 → reprovado.
 - Nada fora do palco.
