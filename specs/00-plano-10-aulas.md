@@ -3,7 +3,7 @@
 **Objetivo da UC:** proporcionar capacidades básicas e socioemocionais para desenvolver algoritmos, por meio de lógica de programação e versionamento, para resolução de problemas.
 **Linguagem:** Python 3 · **IDE:** [DEV CODE](https://github.com/igorcacerez/devcode), sempre no projeto **Colab (notebook Python)** · **Versionamento:** Git + GitHub (painel GitHub do DEV CODE)
 
-> **Ambiente padrão (decisão do professor, 04/12/2026):** todas as práticas acontecem no DEV CODE, em notebooks Colab (`aula.ipynb`). O DEV CODE não tem IA, bloqueia copiar/colar e faz uma pergunta sobre o código antes de cada execução; os slides devem treinar esse fluxo (simular a pergunta, usar células de código + Markdown). No Git, o terminal é bloqueado: commit/push/pull são feitos pelos botões **Enviar** e **Atualizar** e pelo painel GitHub; os comandos (`init`, `add`, `commit`…) são ensinados como conceito.
+> **Ambiente padrão (decisão do professor, 04/12/2026):** todas as práticas acontecem no DEV CODE, em notebooks Colab (`aula.ipynb`). O DEV CODE não tem IA, bloqueia copiar/colar e faz uma pergunta sobre o código antes de cada execução; os slides devem treinar esse fluxo (simular a pergunta, usar só células de código — o DEV CODE não tem célula Markdown; títulos viram comentários com #). No Git, o terminal é bloqueado: commit/push/pull são feitos pelos botões **Enviar** e **Atualizar** e pelo painel GitHub; os comandos (`init`, `add`, `commit`…) são ensinados como conceito.
 **Carga:** 75h ÷ 10 aulas ≈ 7h30 por encontro (teoria curta + muita prática + quiz por bloco).
 
 ## Mapa capacidades × aulas
