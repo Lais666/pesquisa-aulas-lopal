@@ -1,0 +1,44 @@
+# Plano do curso — Lógica de Programação e Algoritmos (Python) · 75h · 10 aulas
+
+**Objetivo da UC:** proporcionar capacidades básicas e socioemocionais para desenvolver algoritmos, por meio de lógica de programação e versionamento, para resolução de problemas.
+**Linguagem:** Python 3 · **IDE:** VS Code · **Versionamento:** Git + GitHub
+**Carga:** 75h ÷ 10 aulas ≈ 7h30 por encontro (teoria curta + muita prática + quiz por bloco).
+
+## Mapa capacidades × aulas
+
+| Aula | Tema | Conhecimentos (plano) | Capacidades técnicas | Socioemocional foco |
+|---|---|---|---|---|
+| 01 | Pensar como computador: lógica e algoritmos | 1.1, 1.2 (1.2.1–1.2.3), 1.3 | 1, 4 | Pensamento analítico |
+| 02 | Linguagens de programação e o ambiente Python | 2.1, 2.2, 2.3 (compilada/interpretada), 4.1, 4.3 | 13 | Autonomia |
+| 03 | Variáveis, constantes, tipos e entrada/saída | 3.1, 3.2, 3.3.1, tipos de dados | 5, 12 | Autogestão |
+| 04 | Operadores aritméticos e lógicos | 3.3.2, 3.3.3 | 6, 7 | Pensamento analítico |
+| 05 | Decisões: if simples, composto e encadeado | 3.4 (3.4.1–3.4.3), 1.2.2 | 2, 8 | Inteligência emocional |
+| 06 | Repetição: for (contador) e while (condicional) | 3.5 (3.5.1, 3.5.2), 1.2.3 | 3, 9 | Autogestão |
+| 07 | Vetores (listas) e matrizes | 3.6, 3.7 | 10, 12 | Pensamento analítico |
+| 08 | Código limpo, IDE e dependências + arquivos | 3.8, 4.2, 4.3, 5.1, 5.2 | 11, 13 | Autonomia |
+| 09 | Git local: versionando meu código | 6.1, 6.2 (init, add, status, config, commit, log) | 14 | Autogestão |
+| 10 | Versionamento em nuvem + projeto final | 7.1 (GitHub, BitBucket, Azure Repos), 7.2, 7.3 | 9, 14 | Todas |
+
+Todas as capacidades 1–14 e socioemocionais 1–4 estão cobertas.
+
+## Estrutura padrão de cada aula
+1. **Gancho** (slide dinâmico/desafio interativo) — 15 min
+2. **Blocos de conteúdo** (2–4), cada um terminando em **QUIZ** clicável no slide
+3. **Mão na massa** (exercícios em Python / fluxograma)
+4. **Desafio da aula** + quiz final
+5. Encerramento: recap em 3 frases
+
+## Detalhe por aula
+- **01** — O que é lógica; algoritmo do dia a dia (receita, GPS); sequência, seleção, repetição; fluxograma (símbolos ANSI/ISO 5807: terminal, processo, decisão, entrada/saída, conector, seta). Prática: fluxograma do café / do semáforo; jogo "robô obediente". Ferramenta: draw.io / Whimsical.
+- **02** — Linguagem de máquina → alto nível; princípios (sintaxe, semântica); compilada × interpretada (C × Python); instalar Python + VS Code + extensão Python; primeiro `print()`.
+- **03** — `input()`, `print()`, f-strings; int, float, str, bool; `type()`, conversão; constantes por convenção MAIÚSCULA; nomes de variáveis.
+- **04** — `+ - * / // % **`, precedência; `== != > < >= <=`; `and or not`, tabela-verdade; atribuição `= += -=`.
+- **05** — `if`, `if/else`, `if/elif/else`, aninhado; indentação; exercícios: aprovado/reprovado, IMC, calculadora.
+- **06** — `for` + `range()`, `while`, contador/acumulador, `break`/`continue`; jogo de adivinhação.
+- **07** — listas, índices, `append`, percorrer com for; matrizes como lista de listas; jogo da velha.
+- **08** — PEP 8, nomes significativos, funções curtas, comentários úteis; `pip`, venv; `open()` escrever/ler `.txt`.
+- **09** — história do versionamento (CVS→SVN→Git, Linus 2005); `git config`, `init`, `status`, `add`, `commit`, `log`.
+- **10** — GitHub/BitBucket/Azure Repos; `remote`, `push`, `pull`; Pull Request; resolução de conflitos; entrega do projeto final no GitHub.
+
+## Fontes do conteúdo antigo
+Aulas existentes do professor: Canva (pasta FAHBBYwI31Y) — servem de referência; os slides são refeitos em HTML animado.
