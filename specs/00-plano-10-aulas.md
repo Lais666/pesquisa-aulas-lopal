@@ -1,7 +1,9 @@
 # Plano do curso — Lógica de Programação e Algoritmos (Python) · 75h · 10 aulas
 
 **Objetivo da UC:** proporcionar capacidades básicas e socioemocionais para desenvolver algoritmos, por meio de lógica de programação e versionamento, para resolução de problemas.
-**Linguagem:** Python 3 · **IDE:** VS Code · **Versionamento:** Git + GitHub
+**Linguagem:** Python 3 · **IDE:** [DEV CODE](https://github.com/igorcacerez/devcode), sempre no projeto **Colab (notebook Python)** · **Versionamento:** Git + GitHub (painel GitHub do DEV CODE)
+
+> **Ambiente padrão (decisão do professor, 04/12/2026):** todas as práticas acontecem no DEV CODE, em notebooks Colab (`aula.ipynb`). O DEV CODE não tem IA, bloqueia copiar/colar e faz uma pergunta sobre o código antes de cada execução; os slides devem treinar esse fluxo (simular a pergunta, usar células de código + Markdown). No Git, o terminal é bloqueado: commit/push/pull são feitos pelos botões **Enviar** e **Atualizar** e pelo painel GitHub; os comandos (`init`, `add`, `commit`…) são ensinados como conceito.
 **Carga:** 75h ÷ 10 aulas ≈ 7h30 por encontro (teoria curta + muita prática + quiz por bloco).
 
 ## Mapa capacidades × aulas
@@ -30,15 +32,15 @@ Todas as capacidades 1–14 e socioemocionais 1–4 estão cobertas.
 
 ## Detalhe por aula
 - **01** — O que é lógica; algoritmo do dia a dia (receita, GPS); sequência, seleção, repetição; fluxograma (símbolos ANSI/ISO 5807: terminal, processo, decisão, entrada/saída, conector, seta). Prática: fluxograma do café / do semáforo; jogo "robô obediente". Ferramenta: draw.io / Whimsical.
-- **02** — Linguagem de máquina → alto nível; princípios (sintaxe, semântica); compilada × interpretada (C × Python); instalar Python + VS Code + extensão Python; primeiro `print()`.
+- **02** — Linguagem de máquina → alto nível; princípios (sintaxe, semântica); compilada × interpretada (C × Python); instalar o DEV CODE (Python 3 marcado em “Ferramentas das aulas”); criar projeto Colab; primeira célula respondendo a pergunta do DEV CODE.
 - **03** — `input()`, `print()`, f-strings; int, float, str, bool; `type()`, conversão; constantes por convenção MAIÚSCULA; nomes de variáveis.
 - **04** — `+ - * / // % **`, precedência; `== != > < >= <=`; `and or not`, tabela-verdade; atribuição `= += -=`.
 - **05** — `if`, `if/else`, `if/elif/else`, aninhado; indentação; exercícios: aprovado/reprovado, IMC, calculadora.
 - **06** — `for` + `range()`, `while`, contador/acumulador, `break`/`continue`; jogo de adivinhação.
 - **07** — listas, índices, `append`, percorrer com for; matrizes como lista de listas; jogo da velha.
-- **08** — PEP 8, nomes significativos, funções curtas, comentários úteis; `pip`, venv; `open()` escrever/ler `.txt`.
-- **09** — história do versionamento (CVS→SVN→Git, Linus 2005); `git config`, `init`, `status`, `add`, `commit`, `log`.
-- **10** — GitHub/BitBucket/Azure Repos; `remote`, `push`, `pull`; Pull Request; resolução de conflitos; entrega do projeto final no GitHub.
+- **08** — PEP 8, nomes significativos, funções curtas, comentários úteis; `.venv` e `requirements.txt` do projeto DEV CODE, `pip install` (liberado no terminal); recursos da IDE (Explorador, busca, erros do basedpyright); `open()` escrever/ler `.txt`.
+- **09** — história do versionamento (CVS→SVN→Git, Linus 2005); conceitos de `git config`, `init`, `status`, `add`, `commit`, `log`; na prática pelo painel GitHub do DEV CODE (Alterações, Commit, Histórico).
+- **10** — GitHub/BitBucket/Azure Repos; `remote`, `push`, `pull` (botões Enviar/Atualizar, Conectar ao GitHub, Projeto do Git); Pull Request; resolução de conflitos; entrega do projeto final no GitHub.
 
 ## Fontes do conteúdo antigo
 Aulas existentes do professor: Canva (pasta FAHBBYwI31Y) — servem de referência; os slides são refeitos em HTML animado.
