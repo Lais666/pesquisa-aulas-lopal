@@ -17,7 +17,7 @@
 | 05 | Decisões: if simples, composto e encadeado | 3.4 (3.4.1–3.4.3), 1.2.2 | 2, 8 | Inteligência emocional |
 | 06 | Repetição: for (contador) e while (condicional) | 3.5 (3.5.1, 3.5.2), 1.2.3 | 3, 9 | Autogestão |
 | 07 | Vetores (listas) e matrizes | 3.6, 3.7 | 10, 12 | Pensamento analítico |
-| 08 | Código limpo, IDE e dependências + arquivos | 3.8, 4.2, 4.3, 5.1, 5.2 | 11, 13 | Autonomia |
+| 08 | Código limpo, funções, IDE e dependências | 3.8, 4.2, 4.3, 5.1, 5.2 | 11, 13 | Autonomia |
 | 09 | Git local: versionando meu código | 6.1, 6.2 (init, add, status, config, commit, log) | 14 | Autogestão |
 | 10 | Versionamento em nuvem + projeto final | 7.1 (GitHub, BitBucket, Azure Repos), 7.2, 7.3 | 9, 14 | Todas |
 
@@ -38,7 +38,7 @@ Todas as capacidades 1–14 e socioemocionais 1–4 estão cobertas.
 - **05** — `if`, `if/else`, `if/elif/else`, aninhado; indentação; exercícios: aprovado/reprovado, IMC, calculadora.
 - **06** — `for` + `range()`, `while`, contador/acumulador, `break`/`continue`; jogo de adivinhação.
 - **07** — listas, índices, `append`, percorrer com for; matrizes como lista de listas; jogo da velha.
-- **08** — PEP 8, nomes significativos, funções curtas, comentários úteis; `.venv` e `requirements.txt` do projeto DEV CODE, `pip install` (liberado no terminal); recursos da IDE (Explorador, busca, erros do basedpyright); `open()` escrever/ler `.txt`.
+- **08** — PEP 8, nomes significativos, funções curtas, comentários úteis; `.venv` e `requirements.txt` do projeto DEV CODE, `pip install` (liberado no terminal); recursos da IDE (Explorador, busca, erros do basedpyright). Sem manipulação de arquivos (decisão do professor).
 - **09** — história do versionamento (CVS→SVN→Git, Linus 2005); conceitos de `git config`, `init`, `status`, `add`, `commit`, `log`; na prática pelo painel GitHub do DEV CODE (Alterações, Commit, Histórico).
 - **10** — GitHub/BitBucket/Azure Repos; `remote`, `push`, `pull` (botões Enviar/Atualizar, Conectar ao GitHub, Projeto do Git); Pull Request; resolução de conflitos; entrega do projeto final no GitHub.
 

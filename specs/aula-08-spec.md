@@ -1,8 +1,8 @@
-# Spec — Aula 08: Código que gente entende (código limpo, funções, IDE e arquivos)
+# Spec — Aula 08: Código que gente entende (código limpo, funções e IDE)
 
-**Conhecimentos:** 3.8 boas práticas · 4.2/4.3 recursos da IDE · 5.1/5.2 dependências (.venv, requirements.txt, pip) · arquivos .txt
+**Conhecimentos:** 3.8 boas práticas · 4.2/4.3 recursos da IDE · 5.1/5.2 dependências (.venv, requirements.txt, pip). **Manipulação de arquivos foi retirada a pedido do professor.**
 **Ambiente:** DEV CODE · projeto Colab (só células de código; título como comentário; nada é instalado pelos alunos — o pip aparece só como demonstração) · **Capacidades:** 11, 13 · Socioemocional: autonomia
-**Deck:** `slides/aula-08/index.html` (20 slides) + `py.js` (mini-Python agora com `def`/`return`, escopo local, erros de argumentos, `with open(...) as`, modos r/w/a, `write`, `read`, `for` nas linhas, `strip`, `split`, `None`, escapes `\n`, FileNotFoundError e erros de modo reais; arquivos ficam em memória na página) · **Pesquisa:** `aula-08/pesquisa-codex.md`
+**Deck:** `slides/aula-08/index.html` (20 slides) + `py.js` (mini-Python agora com `def`/`return`, escopo local, erros de argumentos, `None`, `strip`, `split`, escapes `\n`; o suporte a arquivos ficou no interpretador, mas não aparece nos slides) · **Pesquisa:** `aula-08/pesquisa-codex.md`
 
 ## Roteiro do deck
 | # | id | Ideia | Interação |
@@ -21,15 +21,15 @@
 | 12 | quiz2 | soma(2, 3) * 2 | quiz |
 | 13 | ide | A IDE trabalha por você | explorador, busca com destaque, sublinhado do basedpyright com correção |
 | 14 | venv | .venv, requirements.txt, pip | analogias + demonstração simulada do pip |
-| 15 | terminal | Guardar no arquivo (célula DEV CODE) | pergunta antes de rodar (modos, write, def…); painel de arquivos do projeto |
-| 16 | quiz3 | Qual modo acrescenta no fim | quiz |
-| 17 | pratica | Desafio único: diário de notas | 6 passos (constante, 2 funções, lista, média, salvar com "a", chefão lê com "r"); simulador mostra o notas.txt |
+| 15 | terminal | Sua primeira função (célula DEV CODE) | celsius_para_fahrenheit; pergunta antes de rodar (def, return, tipos…) |
+| 16 | quiz3 | print × return (função sem return devolve None) | quiz |
+| 17 | pratica | Desafio único: boletim com funções | 6 passos (constante, pedir_nota, calcular_media, situacao, for com lista; chefão: 2 alunos sem copiar código); simulador roda a resposta |
 | 18 | relampago | 5 perguntas | pontuação |
 | 19 | recap | 3 ideias | — |
 | 20 | fim | Próxima: Git | — |
 
 ## Regras aplicadas
-Sem tempos · sem instalação (pip só demonstrado) · termos novos apresentados na própria aula (def, return, with, open) · um único desafio · gancho interativo · conferido sem sobreposição.
+Sem tempos · sem instalação (pip só demonstrado) · termos novos apresentados na própria aula (def, return) · um único desafio · gancho interativo · conferido sem sobreposição.
 
 ## Testes (Chrome headless)
-20 slides sem erro de JS; gancho troca para versão limpa; nomes 3/3; PEP 8 5/5; ao_quadrado(7) = 49; refatoração com saída idêntica; erro do basedpyright corrigido; busca destaca 2 ocorrências; célula grava dois recados com "a"; diário salva 8.2 e 5.0 acumulando; nada fora do palco.
+20 slides sem erro de JS; gancho troca para versão limpa; nomes 3/3; PEP 8 5/5; ao_quadrado(7) = 49; refatoração com saída idêntica; erro do basedpyright corrigido; busca destaca 2 ocorrências; célula converte 100 °C → 212.0 °F; boletim: aluno 1 (8, 9.5, 7) → 8.2 Aprovado, aluno 2 (5, 6, 4) → 5.0 Recuperação; nada fora do palco.
