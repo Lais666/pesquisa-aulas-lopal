@@ -19,7 +19,7 @@
 | 07 | Vetores (listas) e matrizes | 3.6, 3.7 | 10, 12 | Pensamento analítico |
 | 08 | Código limpo, funções, IDE e dependências | 3.8, 4.2, 4.3, 5.1, 5.2 | 11, 13 | Autonomia |
 | 09 | Tratamento de erros: try/except | erros de sintaxe × exceções, leitura do traceback, try/except/else/finally, validação de entrada, raise | 11, 12 | Autogestão |
-| 10 | A definir (sem Git/GitHub) | — | — | Todas |
+| 10 | Projeto final: Cantina da escola | revisão integrada (1.x–3.x, funções, try/except), planejamento, depuração e testes | 1–13 | Todas |
 
 Com a retirada de Git/GitHub, a capacidade 14 (versionamento) e os conhecimentos 6.x/7.x ficam sem aula — decisão do professor.
 
@@ -40,7 +40,7 @@ Com a retirada de Git/GitHub, a capacidade 14 (versionamento) e os conhecimentos
 - **07** — listas, índices, `append`, percorrer com for; matrizes como lista de listas; jogo da velha.
 - **08** — PEP 8, nomes significativos, funções curtas, comentários úteis; `.venv` e `requirements.txt` do projeto DEV CODE, `pip install` (liberado no terminal); recursos da IDE (Explorador, busca, erros do basedpyright). Sem manipulação de arquivos (decisão do professor).
 - **09** — erro de sintaxe × exceção; ler o traceback (de baixo para cima: tipo, descrição, linha); ValueError, ZeroDivisionError, IndexError, NameError, TypeError; `try`/`except Tipo`/`as e`/`else`/`finally`; `while True` + `try` + `break` para validar entrada; `raise ValueError(...)` em função; boas práticas (except específico, try pequeno, mensagem que ajuda). Desafio: calculadora blindada.
-- **10** — a definir com o professor (Git/GitHub foram retirados do curso).
+- **10** — projeto final "Cantina da escola": programa de menu (while True) com listas paralelas NOMES/PRECOS, pedido com append/pop, funções mostrar_cardapio e calcular_total, try/except nas entradas e 10% de desconto acima de R$ 30; planejar (entrada/processamento/saída, fluxograma), construir em 5 etapas testando cada uma, depurar, testar casos extremos, checklist, rubrica e apresentação.
 
 ## Fontes do conteúdo antigo
 Aulas existentes do professor: Canva (pasta FAHBBYwI31Y) — servem de referência; os slides são refeitos em HTML animado.
