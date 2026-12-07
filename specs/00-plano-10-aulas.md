@@ -1,9 +1,9 @@
 # Plano do curso — Lógica de Programação e Algoritmos (Python) · 75h · 10 aulas
 
 **Objetivo da UC:** proporcionar capacidades básicas e socioemocionais para desenvolver algoritmos, por meio de lógica de programação e versionamento, para resolução de problemas.
-**Linguagem:** Python 3 · **IDE:** [DEV CODE](https://github.com/igorcacerez/devcode), sempre no projeto **Colab (notebook Python)** · **Versionamento:** Git + GitHub (painel GitHub do DEV CODE)
+**Linguagem:** Python 3 · **IDE:** [DEV CODE](https://github.com/igorcacerez/devcode), sempre no projeto **Colab (notebook Python)** · **Sem Git/GitHub** (decisão do professor, 07/12/2026: versionamento fica fora do curso)
 
-> **Ambiente padrão (decisão do professor, 04/12/2026):** todas as práticas acontecem no DEV CODE, em notebooks Colab (`aula.ipynb`). O DEV CODE não tem IA, bloqueia copiar/colar e faz uma pergunta sobre o código antes de cada execução; os slides devem treinar esse fluxo (simular a pergunta, usar só células de código — o DEV CODE não tem célula Markdown; títulos viram comentários com #). No Git, o terminal é bloqueado: commit/push/pull são feitos pelos botões **Enviar** e **Atualizar** e pelo painel GitHub; os comandos (`init`, `add`, `commit`…) são ensinados como conceito.
+> **Ambiente padrão (decisão do professor, 04/12/2026):** todas as práticas acontecem no DEV CODE, em notebooks Colab (`aula.ipynb`). O DEV CODE não tem IA, bloqueia copiar/colar e faz uma pergunta sobre o código antes de cada execução; os slides devem treinar esse fluxo (simular a pergunta, usar só células de código — o DEV CODE não tem célula Markdown; títulos viram comentários com #).
 **Carga:** 75h ÷ 10 aulas ≈ 7h30 por encontro (teoria curta + muita prática + quiz por bloco).
 
 ## Mapa capacidades × aulas
@@ -18,10 +18,10 @@
 | 06 | Repetição: for (contador) e while (condicional) | 3.5 (3.5.1, 3.5.2), 1.2.3 | 3, 9 | Autogestão |
 | 07 | Vetores (listas) e matrizes | 3.6, 3.7 | 10, 12 | Pensamento analítico |
 | 08 | Código limpo, funções, IDE e dependências | 3.8, 4.2, 4.3, 5.1, 5.2 | 11, 13 | Autonomia |
-| 09 | Git local: versionando meu código | 6.1, 6.2 (init, add, status, config, commit, log) | 14 | Autogestão |
-| 10 | Versionamento em nuvem + projeto final | 7.1 (GitHub, BitBucket, Azure Repos), 7.2, 7.3 | 9, 14 | Todas |
+| 09 | Tratamento de erros: try/except | erros de sintaxe × exceções, leitura do traceback, try/except/else/finally, validação de entrada, raise | 11, 12 | Autogestão |
+| 10 | A definir (sem Git/GitHub) | — | — | Todas |
 
-Todas as capacidades 1–14 e socioemocionais 1–4 estão cobertas.
+Com a retirada de Git/GitHub, a capacidade 14 (versionamento) e os conhecimentos 6.x/7.x ficam sem aula — decisão do professor.
 
 ## Estrutura padrão de cada aula
 1. **Gancho** (slide dinâmico/desafio interativo) — 15 min
@@ -39,8 +39,8 @@ Todas as capacidades 1–14 e socioemocionais 1–4 estão cobertas.
 - **06** — `for` + `range()`, `while`, contador/acumulador, `break`/`continue`; jogo de adivinhação.
 - **07** — listas, índices, `append`, percorrer com for; matrizes como lista de listas; jogo da velha.
 - **08** — PEP 8, nomes significativos, funções curtas, comentários úteis; `.venv` e `requirements.txt` do projeto DEV CODE, `pip install` (liberado no terminal); recursos da IDE (Explorador, busca, erros do basedpyright). Sem manipulação de arquivos (decisão do professor).
-- **09** — história do versionamento (CVS→SVN→Git, Linus 2005); conceitos de `git config`, `init`, `status`, `add`, `commit`, `log`; na prática pelo painel GitHub do DEV CODE (Alterações, Commit, Histórico).
-- **10** — GitHub/BitBucket/Azure Repos; `remote`, `push`, `pull` (botões Enviar/Atualizar, Conectar ao GitHub, Projeto do Git); Pull Request; resolução de conflitos; entrega do projeto final no GitHub.
+- **09** — erro de sintaxe × exceção; ler o traceback (de baixo para cima: tipo, descrição, linha); ValueError, ZeroDivisionError, IndexError, NameError, TypeError; `try`/`except Tipo`/`as e`/`else`/`finally`; `while True` + `try` + `break` para validar entrada; `raise ValueError(...)` em função; boas práticas (except específico, try pequeno, mensagem que ajuda). Desafio: calculadora blindada.
+- **10** — a definir com o professor (Git/GitHub foram retirados do curso).
 
 ## Fontes do conteúdo antigo
 Aulas existentes do professor: Canva (pasta FAHBBYwI31Y) — servem de referência; os slides são refeitos em HTML animado.

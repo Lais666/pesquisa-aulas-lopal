@@ -1,989 +1,1091 @@
-# Aula 09 — Git local: versionando meu código
+# Aula 09 — Tratamento de erros em Python
 
 ## Objetivos da aula
 
 Ao final desta aula, você deverá ser capaz de:
 
-- explicar o que é versionamento de código e por que ele é útil;
-- diferenciar o diretório de trabalho, a área de preparação e o repositório;
-- compreender o papel de um commit;
-- consultar o estado atual e o histórico de um projeto;
-- relacionar os principais comandos do Git aos botões do painel GitHub da IDE DEV CODE;
-- escrever boas mensagens de commit;
-- configurar um arquivo `.gitignore`;
-- criar uma sequência de commits que registre a evolução de um programa Python.
-
-> Nesta aula, todo o trabalho será **local**, dentro do computador. Sincronização, envio e recebimento de projetos serão assuntos da Aula 10.
+- diferenciar erro de sintaxe de erro em tempo de execução;
+- identificar as partes principais de uma mensagem de erro;
+- reconhecer exceções comuns do Python;
+- usar `try`, `except`, `else` e `finally`;
+- capturar tipos específicos de exceção;
+- validar entradas com `while True`, `try` e `break`;
+- gerar uma exceção com `raise`;
+- aplicar boas práticas no tratamento de erros.
 
 ---
 
-## 1. O problema do arquivo `trabalho_final_v2_agora_vai.py`
+## 1. Por que os erros acontecem?
 
-Imagine que você esteja desenvolvendo um trabalho e queira guardar versões anteriores. Sem uma ferramenta de versionamento, talvez a pasta termine assim:
+Erros fazem parte da programação. Eles podem ocorrer por vários motivos:
 
-```text
-trabalho.py
-trabalho_final.py
-trabalho_final_v2.py
-trabalho_final_v2_corrigido.py
-trabalho_final_v2_agora_vai.py
-trabalho_final_v2_agora_vai_definitivo.py
-```
+- uma instrução foi escrita incorretamente;
+- o usuário digitou um valor inesperado;
+- uma divisão foi feita por zero;
+- o programa tentou acessar uma posição inexistente de uma lista;
+- uma operação foi realizada com tipos incompatíveis.
 
-Esse método parece funcionar no início, mas logo surgem dúvidas:
+O objetivo do tratamento de erros não é esconder problemas. É permitir que o programa reconheça situações previstas e responda de maneira adequada.
 
-- Qual arquivo contém a versão mais recente?
-- O que mudou entre duas versões?
-- Qual versão ainda funcionava?
-- Por que determinada alteração foi feita?
-- É possível recuperar um código apagado?
-- Quem realizou cada alteração?
+### Analogia do airbag
 
-O Git resolve esse problema registrando a evolução do projeto de forma organizada.
+O `try/except` pode ser comparado ao airbag de um carro.
 
-Em vez de criar várias cópias com nomes diferentes, mantemos os arquivos normalmente e criamos **pontos registrados no histórico**. Cada ponto representa o estado do projeto naquele momento.
+O airbag não impede todos os acidentes. Porém, quando uma situação perigosa acontece, ele reduz o impacto e evita consequências maiores.
 
----
+Da mesma forma, o tratamento de erros não corrige automaticamente qualquer problema. Ele permite que o programa reaja a determinadas falhas sem encerrar de maneira inesperada.
 
-## 2. O que é versionamento?
+### Analogia do plano B
 
-**Versionamento** é o processo de registrar e organizar as alterações realizadas em arquivos ao longo do tempo.
+Imagine este plano:
 
-Um sistema de controle de versão permite:
+1. tentar fazer uma atividade ao ar livre;
+2. se chover, fazer uma atividade em local fechado.
 
-- acompanhar a evolução de um projeto;
-- identificar o que foi alterado;
-- registrar por que uma alteração foi feita;
-- consultar versões anteriores;
-- recuperar código que funcionava antes;
-- experimentar mudanças com mais segurança;
-- manter um histórico organizado.
-
-### Analogia: checkpoints de um jogo
-
-Pense em um jogo com checkpoints:
-
-1. você avança até um ponto importante;
-2. salva o progresso;
-3. continua jogando;
-4. se algo der errado, pode consultar ou recuperar um estado anterior.
-
-No Git, cada **commit** funciona como um checkpoint do projeto.
-
-Entretanto, o Git não salva automaticamente a cada tecla pressionada. O programador decide:
-
-- quais alterações farão parte do checkpoint;
-- quando o checkpoint será criado;
-- qual mensagem explicará o que foi feito.
-
----
-
-## 3. Breve história do controle de versão
-
-O Git não foi o primeiro sistema de controle de versão.
-
-### CVS
-
-O **CVS**, sigla de *Concurrent Versions System*, começou a ser desenvolvido na década de 1980. Ele permitia que diferentes versões de arquivos fossem armazenadas e acompanhadas.
-
-Foi importante para sua época, mas apresentava limitações, principalmente no tratamento de algumas operações e na organização de mudanças maiores.
-
-### SVN
-
-O **SVN**, também chamado de **Subversion**, surgiu posteriormente como uma alternativa ao CVS. Seu objetivo era corrigir diversas limitações do sistema anterior.
-
-O SVN tornou-se muito utilizado em empresas e equipes de desenvolvimento. Seu modelo tradicional depende de um repositório central.
-
-### Git
-
-O **Git** foi criado por **Linus Torvalds em 2005**, inicialmente para auxiliar no desenvolvimento do kernel Linux.
-
-Entre seus objetivos estavam:
-
-- velocidade;
-- segurança dos dados;
-- eficiência em projetos grandes;
-- histórico completo;
-- trabalho distribuído.
-
-Atualmente, o Git é uma das ferramentas de controle de versão mais utilizadas no desenvolvimento de software.
-
-Nesta aula, porém, estudaremos apenas o **versionamento local**.
-
----
-
-## 4. Git e os estados do projeto
-
-Para compreender o Git, é útil imaginar três espaços:
-
-```text
-Diretório de trabalho → Área de preparação → Repositório local
-    alterações             selecionadas          commits
-```
-
-### 4.1 Repositório
-
-Um **repositório** é um projeto acompanhado pelo Git.
-
-Quando o Git é iniciado em uma pasta, ele cria internamente uma estrutura chamada `.git`. Nela ficam armazenados:
-
-- o histórico de commits;
-- as informações de configuração;
-- os registros necessários para acompanhar os arquivos;
-- os dados das versões anteriores.
-
-> A pasta `.git` é essencial para o repositório. Não é necessário alterá-la manualmente.
-
-### 4.2 Working directory
-
-O **working directory**, ou **diretório de trabalho**, é a pasta em que você edita os arquivos normalmente.
-
-É onde você:
-
-- cria arquivos;
-- escreve o código;
-- corrige erros;
-- adiciona funcionalidades;
-- remove ou renomeia itens.
-
-Uma alteração feita no diretório de trabalho ainda não se torna automaticamente um commit.
-
-### 4.3 Staging area
-
-A **staging area**, ou **área de preparação**, é o espaço em que selecionamos as alterações que deverão entrar no próximo commit.
-
-Ela funciona como uma bandeja:
-
-1. você modifica vários arquivos;
-2. escolhe quais mudanças colocar na bandeja;
-3. cria um commit somente com o conteúdo preparado.
-
-No painel do DEV CODE, essa seleção aparece na aba **Alterações**.
-
-### 4.4 Commit
-
-Um **commit** é um registro de uma etapa do projeto.
-
-Ele contém:
-
-- as alterações selecionadas;
-- a data e a hora;
-- a identificação do autor;
-- uma mensagem que descreve a mudança;
-- uma referência ao commit anterior.
-
-Exemplos de etapas que podem virar commits:
-
-```text
-Cria cálculo da média
-Adiciona validação das notas
-Exibe situação final do aluno
-```
-
-Um commit deve representar uma mudança coerente. Não é recomendável juntar várias tarefas sem relação em um único registro.
-
-### 4.5 Histórico
-
-O **histórico** é a sequência de commits do projeto.
-
-Exemplo:
-
-```text
-Commit 1 — Cria entrada do nome do aluno
-Commit 2 — Adiciona cálculo da média
-Commit 3 — Exibe resultado de aprovação
-```
-
-Esse histórico permite compreender como o programa evoluiu.
-
----
-
-## 5. Analogia da fotografia
-
-Imagine que o projeto seja uma mesa de trabalho.
-
-- O **diretório de trabalho** é a mesa, onde os objetos estão sendo movimentados.
-- A **área de preparação** é o espaço em que você organiza o que aparecerá na fotografia.
-- O **commit** é a fotografia tirada.
-- O **histórico** é o álbum que reúne todas as fotografias.
-- A **mensagem do commit** é a legenda que explica cada foto.
-
-Se você não colocar uma alteração na área de preparação, ela não aparecerá no próximo commit.
-
----
-
-## 6. Configuração da identidade
-
-Antes de registrar commits, o Git precisa saber quem é o autor.
-
-Os comandos usados para configurar essa identidade são:
-
-```bash
-git config --global user.name "Nome do Aluno"
-git config --global user.email "aluno@exemplo.com"
-```
-
-### `user.name`
-
-Define o nome que aparecerá como autor dos commits:
-
-```bash
-git config --global user.name "Ana Souza"
-```
-
-### `user.email`
-
-Define o endereço de e-mail associado ao autor:
-
-```bash
-git config --global user.email "ana.souza@exemplo.com"
-```
-
-A opção `--global` indica que a configuração será usada como padrão nos repositórios daquele usuário e computador.
-
-Para consultar os valores configurados:
-
-```bash
-git config --global user.name
-git config --global user.email
-```
-
-> Na IDE DEV CODE, essa identidade pode já estar configurada. Mesmo assim, é importante compreender sua finalidade: todo commit precisa identificar seu autor.
-
----
-
-## 7. Principais comandos como conceitos
-
-O terminal da IDE DEV CODE utilizado pela turma bloqueia a execução do Git. Por isso, os comandos apresentados nesta seção serão estudados como **conceitos**.
-
-Na atividade prática, as ações equivalentes serão realizadas pelo painel GitHub da IDE.
-
-### 7.1 `git init`
-
-```bash
-git init
-```
-
-Inicia um repositório Git na pasta atual.
-
-Conceitualmente, esse comando diz:
-
-> “A partir de agora, quero que o Git acompanhe este projeto.”
-
-Após a inicialização, o projeto passa a ter um repositório local.
-
-### 7.2 `git status`
-
-```bash
-git status
-```
-
-Mostra a situação atual do projeto.
-
-Ele ajuda a responder:
-
-- Quais arquivos foram modificados?
-- Quais arquivos ainda não são acompanhados?
-- Quais alterações estão preparadas?
-- Há algo pronto para ser registrado?
-
-É como perguntar ao Git:
-
-> “O que mudou desde o último commit?”
-
-### 7.3 `git add`
-
-Para preparar um arquivo específico:
-
-```bash
-git add programa.py
-```
-
-Para preparar todas as alterações adequadas da pasta atual:
-
-```bash
-git add .
-```
-
-O comando não cria um commit. Ele apenas coloca as alterações selecionadas na **staging area**.
-
-### 7.4 `git commit -m`
-
-```bash
-git commit -m "Adiciona cálculo da média"
-```
-
-Cria um commit com as alterações preparadas.
-
-A opção `-m` permite informar a mensagem diretamente.
-
-O commit é o checkpoint. A mensagem explica o que esse checkpoint representa.
-
-### 7.5 `git log`
-
-```bash
-git log
-```
-
-Exibe o histórico de commits.
-
-Entre as informações apresentadas estão:
-
-- identificador do commit;
-- autor;
-- data;
-- mensagem.
-
-Uma forma resumida seria:
-
-```bash
-git log --oneline
-```
-
-Exemplo conceitual de resultado:
-
-```text
-8c2f1a4 Exibe situação final do aluno
-75d904b Adiciona cálculo da média
-3a18c20 Cria programa inicial
-```
-
-Cada conjunto de caracteres à esquerda é uma forma abreviada de identificar um commit.
-
----
-
-## 8. Fluxo básico do Git local
-
-O fluxo pode ser resumido assim:
-
-```text
-1. Iniciar o repositório
-2. Criar ou modificar arquivos
-3. Verificar as alterações
-4. Selecionar o que fará parte do próximo commit
-5. Escrever uma mensagem
-6. Criar o commit
-7. Consultar o histórico
-8. Repetir o processo
-```
-
-No terminal, a sequência conceitual seria:
-
-```bash
-git init
-git status
-git add programa.py
-git commit -m "Cria programa inicial"
-git log
-```
-
-Depois de uma nova alteração:
-
-```bash
-git status
-git add programa.py
-git commit -m "Adiciona cálculo da média"
-git log
-```
-
----
-
-## 9. Git no painel da IDE DEV CODE
-
-Como o terminal do DEV CODE bloqueia os comandos Git, a prática será realizada pelo **painel GitHub** da IDE.
-
-Apesar do nome do painel, nesta aula ele será usado somente para operações **locais**.
-
-### Mapeamento entre comandos e interface
-
-| Conceito ou comando | Ação equivalente no DEV CODE |
-|---|---|
-| `git config user.name` e `git config user.email` | Identidade configurada pela IDE ou solicitada no primeiro commit |
-| `git init` | Inicializar ou ativar o controle de versão para a pasta |
-| `git status` | Abrir a aba **Alterações** e observar os arquivos modificados |
-| `git add arquivo.py` | Selecionar ou preparar o arquivo na aba **Alterações** |
-| `git add .` | Preparar todas as alterações exibidas |
-| `git commit -m "mensagem"` | Abrir a aba **Commit**, escrever a mensagem e confirmar |
-| `git log` | Abrir a aba **Histórico** |
-
-Os nomes exatos dos botões podem variar um pouco conforme a versão da IDE, mas o fluxo conceitual permanece o mesmo.
-
-### 9.1 Aba Alterações
-
-A aba **Alterações** corresponde principalmente às ideias de:
-
-```bash
-git status
-git add
-```
-
-Nela, o aluno pode:
-
-- identificar arquivos novos;
-- identificar arquivos modificados;
-- visualizar diferenças;
-- selecionar quais mudanças entrarão no próximo commit;
-- preparar todas as alterações quando apropriado.
-
-Antes de confirmar um commit, verifique se apenas as mudanças desejadas estão selecionadas.
-
-### 9.2 Aba Commit
-
-A aba **Commit** corresponde à ação:
-
-```bash
-git commit -m "Mensagem do commit"
-```
-
-Nela, o aluno:
-
-1. confere as alterações selecionadas;
-2. escreve uma mensagem clara;
-3. confirma o commit.
-
-Exemplo de mensagem:
-
-```text
-Adiciona cálculo da média
-```
-
-### 9.3 Aba Histórico
-
-A aba **Histórico** corresponde ao comando:
-
-```bash
-git log
-```
-
-Ela permite consultar:
-
-- a ordem dos commits;
-- as mensagens;
-- os autores;
-- as datas;
-- as alterações registradas em cada etapa.
-
-### Fluxo prático no DEV CODE
-
-```text
-Editar o código
-       ↓
-Abrir Alterações
-       ↓
-Conferir e selecionar os arquivos
-       ↓
-Abrir Commit
-       ↓
-Escrever uma boa mensagem
-       ↓
-Confirmar o commit
-       ↓
-Abrir Histórico
-       ↓
-Verificar se o registro foi criado
-```
-
----
-
-## 10. Como escrever boas mensagens de commit
-
-Uma boa mensagem deve explicar de forma curta e específica o que mudou.
-
-### Boas mensagens
-
-```text
-Cria programa de cálculo da média
-Adiciona entrada das duas notas
-Exibe mensagem de aprovação
-Corrige cálculo do desconto
-Valida opção informada pelo usuário
-```
-
-Essas mensagens ajudam a compreender o histórico sem precisar abrir todos os arquivos.
-
-### Mensagens ruins
-
-```text
-mudanças
-alteração
-teste
-coisas
-agora vai
-final
-commit
-asdf
-```
-
-Essas mensagens não explicam o que foi feito.
-
-### Recomendações
-
-- Use uma frase curta.
-- Descreva uma ação.
-- Seja específico.
-- Registre uma mudança coerente por commit.
-- Evite mensagens genéricas.
-- Não use o nome do arquivo como única explicação.
-- Revise as alterações antes de confirmar.
-
-Uma estrutura útil é:
-
-```text
-Verbo + objetivo da alteração
-```
-
-Exemplos:
-
-```text
-Adiciona validação da idade
-Corrige cálculo da média
-Remove mensagem duplicada
-Cria menu principal
-```
-
-### Um commit por etapa lógica
-
-Considere estas mudanças:
-
-- criar o cálculo da média;
-- alterar todas as mensagens do programa;
-- adicionar uma nova opção no menu;
-- corrigir o nome de uma variável.
-
-Se todas forem registradas juntas, o histórico ficará difícil de interpretar. Quando possível, faça commits separados por finalidade.
-
----
-
-## 11. O arquivo `.gitignore`
-
-Nem todo arquivo presente na pasta do projeto deve ser acompanhado pelo Git.
-
-O arquivo `.gitignore` contém padrões que indicam quais arquivos ou pastas devem ser ignorados.
-
-Exemplo:
-
-```gitignore
-.venv/
-__pycache__/
-*.pyc
-```
-
-### `.venv/`
-
-Em projetos Python, `.venv` costuma ser a pasta de um ambiente virtual.
-
-Ela pode conter muitos arquivos instalados automaticamente. Esses arquivos:
-
-- não fazem parte do código escrito pelo aluno;
-- ocupam espaço;
-- podem variar entre computadores;
-- podem ser recriados quando necessário.
-
-Por isso, normalmente a pasta é ignorada:
-
-```gitignore
-.venv/
-```
-
-### `__pycache__/`
-
-O Python pode criar automaticamente pastas chamadas `__pycache__` para armazenar arquivos auxiliares.
-
-Esses itens também não precisam fazer parte do histórico:
-
-```gitignore
-__pycache__/
-```
-
-### Arquivos `.pyc`
-
-Arquivos terminados em `.pyc` são gerados pelo Python e podem ser ignorados:
-
-```gitignore
-*.pyc
-```
-
-### Exemplo completo para a aula
-
-```gitignore
-.venv/
-__pycache__/
-*.pyc
-```
-
-> O `.gitignore` não serve para esconder código importante. Ele deve ignorar arquivos gerados, temporários ou desnecessários ao histórico.
-
-### Atenção
-
-Se um arquivo já foi incluído em um commit, apenas adicioná-lo ao `.gitignore` não apaga o registro anterior. O ideal é configurar o `.gitignore` no início do projeto.
-
----
-
-## 12. Exemplo de evolução de um programa
-
-### Primeiro estado
+Em Python, a ideia seria:
 
 ```python
-print("Calculadora de média")
+try:
+    # Plano principal
+    print("Fazer atividade ao ar livre")
+except:
+    # Plano B
+    print("Fazer atividade em local fechado")
 ```
 
-Mensagem do primeiro commit:
-
-```text
-Cria programa inicial
-```
-
-### Segundo estado
-
-```python
-print("Calculadora de média")
-
-nota_1 = float(input("Digite a primeira nota: "))
-nota_2 = float(input("Digite a segunda nota: "))
-
-media = (nota_1 + nota_2) / 2
-print(f"Média: {media:.1f}")
-```
-
-Mensagem do segundo commit:
-
-```text
-Adiciona cálculo da média
-```
-
-### Terceiro estado
-
-```python
-print("Calculadora de média")
-
-nota_1 = float(input("Digite a primeira nota: "))
-nota_2 = float(input("Digite a segunda nota: "))
-
-media = (nota_1 + nota_2) / 2
-print(f"Média: {media:.1f}")
-
-if media >= 6:
-    print("Situação: aprovado")
-else:
-    print("Situação: recuperação")
-```
-
-Mensagem do terceiro commit:
-
-```text
-Exibe situação do aluno
-```
-
-O histórico resultante apresentaria três etapas claras:
-
-```text
-Exibe situação do aluno
-Adiciona cálculo da média
-Cria programa inicial
-```
-
-Normalmente, o commit mais recente aparece primeiro.
+Esse exemplo mostra a ideia geral. Mais adiante veremos que um `except` sem o tipo da exceção deve ser evitado.
 
 ---
 
-## 13. Erros comuns
+## 2. Erro de sintaxe
 
-### Confundir salvar com criar um commit
+Um erro de sintaxe ocorre quando o código não segue as regras de escrita da linguagem Python.
 
-Salvar grava o conteúdo atual do arquivo no computador.
+É semelhante a escrever uma frase sem respeitar as regras básicas de um idioma.
 
-Criar um commit registra uma etapa no histórico do repositório.
+### Exemplo
 
-```text
-Salvar arquivo ≠ criar commit
+```python
+idade = 18
+
+if idade >= 18
+    print("Maior de idade")
 ```
 
-Você deve salvar o arquivo antes de preparar e registrar suas alterações.
+O código está sem os dois-pontos (`:`) depois da condição.
 
-### Criar um commit sem preparar as alterações
-
-Uma alteração no diretório de trabalho não entra automaticamente no commit. Primeiro, ela precisa ser selecionada na aba **Alterações**.
-
-Fluxo correto:
+Uma possível mensagem será:
 
 ```text
-Modificar → salvar → selecionar → criar commit
+SyntaxError: expected ':'
 ```
 
-### Não conferir o conteúdo selecionado
+### Outro exemplo
 
-Selecionar todos os arquivos sem revisão pode incluir itens desnecessários, como:
+```python
+print("Olá"
+```
 
-- arquivos temporários;
-- pastas geradas automaticamente;
-- alterações incompletas;
-- configurações que não pertencem ao projeto.
-
-Sempre confira a aba **Alterações** antes do commit.
-
-### Usar mensagens genéricas
+Nesse caso, falta fechar o parêntese.
 
 ```text
-mudança
-teste
-versão nova
-agora funciona
+SyntaxError: '(' was never closed
 ```
 
-Depois de alguns dias, essas mensagens deixam de explicar o histórico.
+Quando existe um erro de sintaxe, o Python não consegue interpretar corretamente o código. Por isso, ele nem inicia a execução daquela instrução.
+
+---
+
+## 3. Erro em tempo de execução: exceção
+
+Um erro em tempo de execução ocorre quando o código possui uma sintaxe válida, mas encontra um problema enquanto está sendo executado.
+
+Esse tipo de erro é chamado de **exceção**.
+
+### Exemplo
+
+```python
+numero = int("abc")
+print(numero)
+```
+
+A sintaxe está correta, mas `"abc"` não pode ser convertido em um número inteiro.
+
+```text
+ValueError: invalid literal for int() with base 10: 'abc'
+```
+
+### Outro exemplo
+
+```python
+resultado = 10 / 0
+print(resultado)
+```
+
+A instrução está escrita corretamente, mas uma divisão por zero não é permitida.
+
+```text
+ZeroDivisionError: division by zero
+```
+
+---
+
+## 4. Erro de sintaxe x exceção
+
+| Situação | Momento do problema | Exemplo |
+|---|---|---|
+| Erro de sintaxe | Antes da execução normal | Esquecer `:` depois de um `if` |
+| Exceção | Durante a execução | Tentar calcular `10 / 0` |
+
+O tratamento com `try/except` é usado principalmente para exceções em tempo de execução. Ele não deve ser visto como uma forma de consertar código escrito com sintaxe incorreta.
+
+---
+
+## 5. Como ler uma mensagem de erro
+
+Quando ocorre uma exceção, o Python apresenta informações que ajudam a encontrar o problema.
+
+Considere:
+
+```python
+def calcular_media(total, quantidade):
+    return total / quantidade
+
+media = calcular_media(100, 0)
+print(media)
+```
+
+Uma mensagem semelhante a esta poderá aparecer:
+
+```text
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+  File "<stdin>", line 2, in calcular_media
+ZeroDivisionError: division by zero
+```
+
+### Partes principais
+
+#### `Traceback`
+
+O **Traceback** mostra o caminho percorrido pelo programa até chegar ao erro.
+
+Em programas com funções, ele ajuda a entender:
+
+- onde a função foi chamada;
+- em qual função o problema aconteceu;
+- qual instrução provocou a exceção.
+
+#### Linha
+
+A mensagem indica a linha relacionada ao erro:
+
+```text
+line 2
+```
+
+Em notebooks, a indicação pode aparecer como parte de uma célula, por exemplo:
+
+```text
+Cell In[3], line 2
+```
+
+#### Tipo da exceção
+
+O tipo aparece no final:
+
+```text
+ZeroDivisionError
+```
+
+Ele identifica a categoria do problema.
+
+#### Descrição
+
+Depois dos dois-pontos aparece uma descrição:
+
+```text
+division by zero
+```
+
+Ela fornece mais detalhes sobre o que aconteceu.
+
+### Ordem recomendada de leitura
+
+Ao encontrar uma mensagem de erro:
+
+1. leia a última linha;
+2. identifique o tipo da exceção;
+3. leia a descrição;
+4. observe a linha indicada;
+5. acompanhe o Traceback se o erro envolver funções.
+
+---
+
+## 6. Exceções comuns
+
+### 6.1 `ValueError`
+
+Ocorre quando o tipo de operação é válido, mas o valor recebido é inadequado.
+
+```python
+idade = int("abc")
+```
+
+Resultado:
+
+```text
+ValueError: invalid literal for int() with base 10: 'abc'
+```
+
+Um caso comum acontece quando o usuário digita um texto onde o programa espera um número:
+
+```python
+idade = int(input("Digite sua idade: "))
+```
+
+Se o usuário escrever `dez`, ocorrerá `ValueError`.
+
+---
+
+### 6.2 `ZeroDivisionError`
+
+Ocorre quando o programa tenta dividir um número por zero.
+
+```python
+resultado = 20 / 0
+```
+
+Resultado:
+
+```text
+ZeroDivisionError: division by zero
+```
+
+---
+
+### 6.3 `IndexError`
+
+Ocorre quando o programa tenta acessar uma posição inexistente de uma lista.
+
+```python
+nomes = ["Ana", "Bia", "Caio"]
+
+print(nomes[5])
+```
+
+A lista possui somente os índices `0`, `1` e `2`.
+
+Resultado:
+
+```text
+IndexError: list index out of range
+```
+
+O mesmo problema pode acontecer em matrizes:
+
+```python
+matriz = [
+    [1, 2],
+    [3, 4]
+]
+
+print(matriz[3][0])
+```
+
+---
+
+### 6.4 `NameError`
+
+Ocorre quando o programa tenta usar um nome que não foi definido.
+
+```python
+print(nota_final)
+```
+
+Se `nota_final` ainda não existir, o resultado será semelhante a:
+
+```text
+NameError: name 'nota_final' is not defined
+```
+
+Também pode acontecer por erro de digitação:
+
+```python
+nome = "Carla"
+
+print(nom)
+```
+
+---
+
+### 6.5 `TypeError`
+
+Ocorre quando uma operação é aplicada a tipos incompatíveis.
+
+```python
+resultado = "Idade: " + 18
+```
+
+Nesse caso, o programa tenta somar uma `str` com um `int`.
+
+Resultado semelhante:
+
+```text
+TypeError: can only concatenate str (not "int") to str
+```
+
+Uma possível correção é usar uma f-string:
+
+```python
+idade = 18
+
+print(f"Idade: {idade}")
+```
+
+Outro exemplo:
+
+```python
+resultado = 10 + [20, 30]
+```
+
+Não é possível somar diretamente um número inteiro com uma lista.
+
+---
+
+## 7. `try` e `except`
+
+O bloco `try` contém o código que pode gerar uma exceção.
+
+O bloco `except` contém o plano B: o que deverá acontecer se a exceção for capturada.
+
+```python
+try:
+    idade = int(input("Digite sua idade: "))
+    print(f"Sua idade é {idade}.")
+except ValueError:
+    print("Entrada inválida. Digite um número inteiro.")
+```
+
+Se o usuário digitar `20`, o código do `try` será concluído.
+
+Se o usuário digitar `vinte`, ocorrerá `ValueError` e o bloco `except` será executado.
+
+---
+
+## 8. Capturando um tipo específico
+
+É uma boa prática informar qual exceção será tratada.
+
+```python
+try:
+    numero = int(input("Digite um número inteiro: "))
+    print(f"Número informado: {numero}")
+except ValueError:
+    print("Você não digitou um número inteiro válido.")
+```
+
+Isso torna o código mais claro e evita esconder erros que não estavam previstos.
+
+### Evite um `except` vazio
+
+```python
+try:
+    numero = int(input("Digite um número: "))
+except:
+    print("Algo deu errado.")
+```
+
+Esse `except` captura praticamente qualquer exceção, inclusive problemas que o programador talvez precise investigar.
 
 Prefira:
 
-```text
-Corrige condição de aprovação
+```python
+try:
+    numero = int(input("Digite um número: "))
+except ValueError:
+    print("Digite apenas números inteiros.")
 ```
-
-### Fazer apenas um commit no final
-
-Se todo o projeto for registrado em um único commit, o histórico não mostrará sua evolução.
-
-Crie commits em etapas lógicas e funcionais.
-
-### Criar commits a cada tecla digitada
-
-O extremo oposto também é inadequado. Um commit deve representar uma unidade compreensível de trabalho, não cada pequena digitação.
-
-### Registrar código quebrado sem necessidade
-
-Antes de criar um commit, execute o programa e verifique se aquela etapa funciona conforme o esperado.
-
-### Esquecer o `.gitignore`
-
-Sem o `.gitignore`, pastas como `.venv` podem aparecer na lista de alterações e ser selecionadas por engano.
-
-### Apagar ou modificar a pasta `.git`
-
-A pasta `.git` contém os dados do repositório. Se ela for apagada, o projeto poderá perder a relação com seu histórico local.
-
-### Confundir o painel com sincronização externa
-
-Nesta aula, o painel da IDE é usado apenas para:
-
-- visualizar alterações;
-- preparar arquivos;
-- criar commits;
-- consultar o histórico local.
-
-Não é necessário realizar nenhuma operação de sincronização.
 
 ---
 
-## 14. Boas práticas
+## 9. Vários blocos `except`
 
-- Inicie o versionamento no começo do projeto.
-- Crie o `.gitignore` antes do primeiro commit.
-- Salve e teste o programa antes de registrar uma etapa.
-- Consulte a aba **Alterações** com frequência.
-- Revise o que será incluído.
-- Faça commits pequenos, mas significativos.
-- Use mensagens claras e específicas.
-- Consulte o **Histórico** para confirmar os registros.
-- Não inclua `.venv`, `__pycache__` ou arquivos `.pyc`.
-- Trate cada commit como um checkpoint compreensível.
+Uma mesma operação pode gerar exceções diferentes.
+
+```python
+try:
+    numero1 = int(input("Digite o primeiro número: "))
+    numero2 = int(input("Digite o segundo número: "))
+
+    resultado = numero1 / numero2
+
+    print(f"Resultado: {resultado}")
+except ValueError:
+    print("Digite somente números inteiros.")
+except ZeroDivisionError:
+    print("Não é possível dividir por zero.")
+```
+
+Possibilidades:
+
+- se o usuário digitar texto, ocorrerá `ValueError`;
+- se o segundo número for zero, ocorrerá `ZeroDivisionError`;
+- se as duas entradas forem válidas e o divisor não for zero, o resultado será exibido.
 
 ---
 
-# Desafio prático — Programa em três commits
+## 10. Usando `except ... as e`
 
-## Objetivo
+É possível guardar o objeto da exceção em uma variável.
 
-Criar um programa Python que evolua em três etapas e registrar cada etapa em um commit local.
-
-## Regras
-
-- Use apenas um arquivo Python chamado `idade.py`.
-- Faça exatamente três commits.
-- Use o painel da IDE DEV CODE.
-- Não crie cópias como `idade_v2.py` ou `idade_final.py`.
-- Execute o programa antes de cada commit.
-- Ao final, confira os três registros na aba **Histórico**.
-
-## Commit 1 — Estrutura inicial
-
-Crie o arquivo `idade.py`:
+Por convenção, costuma-se usar o nome `e`.
 
 ```python
-print("Verificador de idade")
+try:
+    numero = int(input("Digite um número inteiro: "))
+except ValueError as e:
+    print(f"Não foi possível converter a entrada: {e}")
 ```
 
-Na aba **Alterações**, selecione o arquivo. Depois, registre o commit com a mensagem:
+A variável `e` contém a mensagem original da exceção.
 
-```text
-Cria programa inicial
-```
-
-## Commit 2 — Entrada de dados
-
-Evolua o mesmo arquivo:
+Isso pode ser útil durante os estudos e na investigação de problemas:
 
 ```python
-print("Verificador de idade")
-
-nome = input("Digite seu nome: ")
-idade = int(input("Digite sua idade: "))
-
-print(f"{nome} tem {idade} anos.")
+try:
+    valores = [10, 20, 30]
+    print(valores[8])
+except IndexError as e:
+    print(f"Erro de índice: {e}")
 ```
 
-Confira a alteração e crie o segundo commit:
-
-```text
-Adiciona entrada de nome e idade
-```
-
-## Commit 3 — Classificação da idade
-
-Evolua novamente o mesmo arquivo:
+Para mensagens mostradas a usuários, geralmente é melhor apresentar uma explicação clara:
 
 ```python
-print("Verificador de idade")
+try:
+    idade = int(input("Digite sua idade: "))
+except ValueError:
+    print("Idade inválida. Digite um número inteiro.")
+```
 
-nome = input("Digite seu nome: ")
-idade = int(input("Digite sua idade: "))
+---
 
-print(f"{nome} tem {idade} anos.")
+## 11. `else`
 
-if idade >= 18:
-    print("Classificação: maior de idade")
+O bloco `else` é executado somente quando nenhuma exceção acontece no `try`.
+
+```python
+try:
+    numero = int(input("Digite um número inteiro: "))
+except ValueError:
+    print("Entrada inválida.")
 else:
-    print("Classificação: menor de idade")
+    dobro = numero * 2
+    print(f"O dobro é {dobro}.")
 ```
 
-Confira e registre o terceiro commit:
+O `else` ajuda a separar:
+
+- o código que pode gerar a exceção;
+- o código que deve executar depois que a operação foi bem-sucedida.
+
+---
+
+## 12. `finally`
+
+O bloco `finally` é executado sempre:
+
+- quando nenhuma exceção acontece;
+- quando uma exceção é capturada.
+
+```python
+try:
+    numero = int(input("Digite um número inteiro: "))
+except ValueError:
+    print("Entrada inválida.")
+else:
+    print(f"Você digitou {numero}.")
+finally:
+    print("Fim da tentativa.")
+```
+
+Se a entrada for válida:
 
 ```text
-Adiciona classificação da idade
+Você digitou 10.
+Fim da tentativa.
 ```
 
-## Resultado esperado no histórico
-
-A aba **Histórico** deverá apresentar três commits:
+Se a entrada for inválida:
 
 ```text
-Adiciona classificação da idade
-Adiciona entrada de nome e idade
-Cria programa inicial
+Entrada inválida.
+Fim da tentativa.
 ```
 
-## Critérios de conclusão
-
-- O programa utiliza apenas o arquivo `idade.py`.
-- Cada etapa foi executada e testada.
-- Existem exatamente três commits.
-- As mensagens descrevem claramente as mudanças.
-- A ordem do histórico demonstra a evolução do programa.
+Nesta etapa do curso, o `finally` pode ser entendido como um bloco usado para uma ação que deve acontecer ao final da tentativa, independentemente do resultado.
 
 ---
 
-# Quiz
+## 13. Estrutura completa
 
-## 1. O que é versionamento?
+A estrutura completa pode conter `try`, um ou mais `except`, `else` e `finally`.
 
-A. A criação automática de vários arquivos com nomes diferentes.  
-B. O registro organizado das alterações de um projeto ao longo do tempo.  
-C. A conversão de código Python para outro formato.  
-D. A instalação de bibliotecas no projeto.
+```python
+try:
+    dividendo = int(input("Digite o dividendo: "))
+    divisor = int(input("Digite o divisor: "))
+    resultado = dividendo / divisor
+except ValueError:
+    print("Digite somente números inteiros.")
+except ZeroDivisionError:
+    print("O divisor não pode ser zero.")
+else:
+    print(f"Resultado: {resultado}")
+finally:
+    print("Operação encerrada.")
+```
 
-## 2. Qual elemento funciona como um checkpoint do projeto?
+A ordem é:
 
-A. Working directory.  
-B. `.venv`.  
-C. Commit.  
-D. Terminal.
+1. o Python tenta executar o `try`;
+2. se ocorrer uma exceção prevista, executa o `except` correspondente;
+3. se não ocorrer exceção, executa o `else`;
+4. ao final, executa o `finally`.
 
-## 3. Qual comando inicia um repositório Git na pasta atual?
-
-A. `git status`  
-B. `git init`  
-C. `git log`  
-D. `git commit`
-
-## 4. Qual é a função da staging area?
-
-A. Executar o programa Python.  
-B. Armazenar permanentemente todos os projetos do computador.  
-C. Selecionar as alterações que participarão do próximo commit.  
-D. Ignorar automaticamente todos os arquivos.
-
-## 5. No DEV CODE, qual aba corresponde principalmente aos conceitos de `git status` e `git add`?
-
-A. Histórico.  
-B. Alterações.  
-C. Saída.  
-D. Extensões.
-
-## 6. Qual é a melhor mensagem de commit?
-
-A. `mudanças`  
-B. `agora vai`  
-C. `commit 2`  
-D. `Adiciona cálculo da média`
-
-## 7. Para que serve o arquivo `.gitignore`?
-
-A. Para listar arquivos e pastas que não devem ser acompanhados pelo Git.  
-B. Para armazenar as mensagens de commit.  
-C. Para executar comandos automaticamente.  
-D. Para substituir o histórico.
-
-## 8. Qual sequência representa melhor o fluxo de trabalho local?
-
-A. Criar commit → modificar → selecionar → salvar.  
-B. Modificar → salvar → selecionar → criar commit → consultar histórico.  
-C. Consultar histórico → apagar o projeto → criar commit.  
-D. Selecionar → apagar → modificar → ignorar.
+Nem todos os blocos precisam estar presentes. Uma estrutura simples pode ter apenas `try` e `except`.
 
 ---
 
-# Gabarito
+## 14. Validando uma entrada até ela ser correta
 
-1. **B** — Versionamento registra e organiza as alterações de um projeto ao longo do tempo.
-2. **C** — O commit registra um ponto importante da evolução do projeto.
-3. **B** — `git init` inicia o repositório.
-4. **C** — A staging area reúne as alterações selecionadas para o próximo commit.
-5. **B** — A aba **Alterações** mostra o estado dos arquivos e permite prepará-los.
-6. **D** — A mensagem explica de forma específica o que foi adicionado.
-7. **A** — O `.gitignore` define arquivos e pastas que devem ser ignorados.
-8. **B** — Primeiro o código é modificado e salvo; depois, as alterações são selecionadas, registradas e conferidas no histórico.
+Podemos combinar:
+
+- `while True`;
+- `try`;
+- `except`;
+- `break`.
+
+```python
+while True:
+    try:
+        idade = int(input("Digite sua idade: "))
+        break
+    except ValueError:
+        print("Entrada inválida. Digite um número inteiro.")
+
+print(f"Idade registrada: {idade}")
+```
+
+### Como funciona
+
+1. `while True` cria uma repetição;
+2. o programa tenta converter a entrada para `int`;
+3. se ocorrer `ValueError`, mostra uma mensagem e repete;
+4. se a conversão funcionar, o `break` encerra o laço;
+5. o programa continua depois do `while`.
+
+### Validando também o valor
+
+Converter corretamente não significa que o valor seja aceitável.
+
+```python
+while True:
+    try:
+        idade = int(input("Digite uma idade entre 0 e 120: "))
+
+        if idade < 0 or idade > 120:
+            print("A idade deve estar entre 0 e 120.")
+        else:
+            break
+    except ValueError:
+        print("Digite um número inteiro.")
+
+print(f"Idade registrada: {idade}")
+```
+
+Nesse exemplo:
+
+- `try/except` verifica se a entrada pode ser convertida;
+- `if/else` verifica se o valor está dentro do intervalo permitido.
 
 ---
 
-# Glossário
+## 15. Gerando uma exceção com `raise`
 
-**Commit**  
-Registro de uma etapa do projeto. Funciona como um checkpoint acompanhado por uma mensagem, autor e data.
+A palavra-chave `raise` permite gerar uma exceção de propósito.
 
-**Diretório de trabalho**  
-Pasta em que os arquivos do projeto são criados e modificados. Também é chamado de *working directory*.
+Isso é útil quando uma função recebe um valor que não deveria aceitar.
 
-**Git**  
-Sistema de controle de versão criado por Linus Torvalds em 2005.
+```python
+def calcular_media(nota1, nota2):
+    if nota1 < 0 or nota1 > 10:
+        raise ValueError("A primeira nota deve estar entre 0 e 10.")
 
-**Histórico**  
-Sequência de commits que mostra a evolução do projeto.
+    if nota2 < 0 or nota2 > 10:
+        raise ValueError("A segunda nota deve estar entre 0 e 10.")
 
-**Mensagem de commit**  
-Descrição curta que explica o objetivo das alterações registradas.
+    return (nota1 + nota2) / 2
+```
 
-**Repositório**  
-Projeto acompanhado pelo Git, incluindo seus arquivos e seu histórico de versões.
+Uso da função:
 
-**Staging area**  
-Área de preparação na qual são selecionadas as alterações que participarão do próximo commit.
+```python
+try:
+    media = calcular_media(8, 15)
+except ValueError as e:
+    print(f"Não foi possível calcular a média: {e}")
+else:
+    print(f"Média: {media}")
+```
 
-**Versionamento**  
-Registro e organização das diferentes etapas de um projeto ao longo do tempo.
+Nesse caso, a função identifica que `15` não é uma nota válida e gera uma `ValueError`.
 
-**`.git`**  
-Pasta interna que contém os dados e o histórico do repositório local.
+### Outro exemplo simples
 
-**`.gitignore`**  
-Arquivo que define quais arquivos e pastas o Git deve ignorar.
+```python
+def dividir(a, b):
+    if b == 0:
+        raise ValueError("O divisor deve ser diferente de zero.")
 
-**`.venv`**  
-Nome frequentemente utilizado para a pasta do ambiente virtual de um projeto Python. Normalmente é incluída no `.gitignore`.
+    return a / b
+```
+
+Uso:
+
+```python
+try:
+    resultado = dividir(10, 0)
+except ValueError as e:
+    print(e)
+else:
+    print(resultado)
+```
+
+O `raise` comunica claramente que a função recebeu um valor inválido.
+
+---
+
+## 16. Boas práticas
+
+### Capture exceções específicas
+
+Evite:
+
+```python
+try:
+    numero = int(input("Número: "))
+except:
+    print("Erro.")
+```
+
+Prefira:
+
+```python
+try:
+    numero = int(input("Número: "))
+except ValueError:
+    print("Digite um número inteiro válido.")
+```
+
+### Mantenha o `try` pequeno
+
+Quanto mais instruções estiverem dentro do `try`, mais difícil será identificar qual delas causou o problema.
+
+Evite:
+
+```python
+try:
+    numero = int(input("Digite um número: "))
+    dobro = numero * 2
+    mensagem = f"O dobro é {dobro}."
+    print(mensagem)
+except ValueError:
+    print("Entrada inválida.")
+```
+
+Uma organização melhor é:
+
+```python
+try:
+    numero = int(input("Digite um número: "))
+except ValueError:
+    print("Entrada inválida.")
+else:
+    dobro = numero * 2
+    print(f"O dobro é {dobro}.")
+```
+
+### Escreva mensagens claras
+
+Mensagem pouco útil:
+
+```python
+print("Erro.")
+```
+
+Mensagem mais clara:
+
+```python
+print("Entrada inválida. Digite um número inteiro.")
+```
+
+### Não use exceções para esconder defeitos
+
+Se uma variável foi escrita com o nome errado, o melhor é corrigir o código.
+
+```python
+nome = "Lia"
+
+try:
+    print(nme)
+except NameError:
+    print("Não foi possível mostrar o nome.")
+```
+
+O tratamento acima apenas esconde o erro de digitação. A correção adequada é:
+
+```python
+nome = "Lia"
+
+print(nome)
+```
+
+### Trate apenas situações que o programa sabe resolver
+
+Entradas inválidas e divisões por zero podem ser situações esperadas em uma calculadora.
+
+Já um erro inesperado causado pelo código deve ser investigado e corrigido.
+
+---
+
+## 17. Erros comuns ao usar `try/except`
+
+### Esquecer os dois-pontos
+
+Incorreto:
+
+```python
+try
+    numero = int(input("Número: "))
+```
+
+Correto:
+
+```python
+try:
+    numero = int(input("Número: "))
+```
+
+### Errar a indentação
+
+Incorreto:
+
+```python
+try:
+numero = int(input("Número: "))
+except ValueError:
+print("Entrada inválida.")
+```
+
+Correto:
+
+```python
+try:
+    numero = int(input("Número: "))
+except ValueError:
+    print("Entrada inválida.")
+```
+
+### Colocar o `except` antes do `try`
+
+Incorreto:
+
+```python
+except ValueError:
+    print("Entrada inválida.")
+
+try:
+    numero = int(input("Número: "))
+```
+
+O `except` precisa estar associado a um `try` anterior.
+
+### Capturar a exceção errada
+
+```python
+try:
+    numero = int("abc")
+except ZeroDivisionError:
+    print("Não é possível dividir por zero.")
+```
+
+O código gera `ValueError`, não `ZeroDivisionError`. Portanto, esse `except` não tratará o problema.
+
+### Usar `break` fora de um laço
+
+```python
+try:
+    numero = int(input("Número: "))
+    break
+except ValueError:
+    print("Entrada inválida.")
+```
+
+O `break` só pode ser usado dentro de `for` ou `while`.
+
+### Colocar código demais no `try`
+
+Um `try` muito grande dificulta a descoberta da instrução que provocou a exceção. Mantenha nele somente as operações que realmente podem causar o erro que será tratado.
+
+### Criar repetição sem saída
+
+```python
+while True:
+    try:
+        numero = int(input("Número: "))
+    except ValueError:
+        print("Entrada inválida.")
+```
+
+Mesmo quando a entrada for válida, o laço continuará porque não existe `break`.
+
+Correção:
+
+```python
+while True:
+    try:
+        numero = int(input("Número: "))
+        break
+    except ValueError:
+        print("Entrada inválida.")
+```
+
+---
+
+## 18. Exemplos rápidos
+
+### Conversão segura
+
+```python
+try:
+    quantidade = int(input("Quantidade: "))
+except ValueError:
+    print("A quantidade deve ser um número inteiro.")
+else:
+    print(f"Quantidade registrada: {quantidade}")
+```
+
+### Divisão segura
+
+```python
+try:
+    resultado = 100 / int(input("Digite o divisor: "))
+except ValueError:
+    print("Digite um número inteiro.")
+except ZeroDivisionError:
+    print("O divisor não pode ser zero.")
+else:
+    print(f"Resultado: {resultado}")
+```
+
+### Acesso seguro a uma lista
+
+```python
+cores = ["azul", "verde", "vermelho"]
+
+try:
+    indice = int(input("Digite o índice da cor: "))
+    cor = cores[indice]
+except ValueError:
+    print("O índice deve ser um número inteiro.")
+except IndexError:
+    print("Essa posição não existe na lista.")
+else:
+    print(f"Cor escolhida: {cor}")
+```
+
+> Observação: índices negativos, como `-1`, são válidos em Python e acessam elementos a partir do final da lista.
+
+---
+
+## 19. Quiz
+
+### 1. Qual é a principal diferença entre erro de sintaxe e exceção?
+
+A. O erro de sintaxe acontece somente em funções.  
+B. A exceção sempre acontece antes da execução.  
+C. O erro de sintaxe viola as regras da linguagem; a exceção acontece durante a execução.  
+D. Não existe diferença.
+
+### 2. Qual exceção é gerada por este código?
+
+```python
+numero = int("Python")
+```
+
+A. `TypeError`  
+B. `ValueError`  
+C. `IndexError`  
+D. `NameError`
+
+### 3. Qual exceção é gerada por este código?
+
+```python
+resultado = 50 / 0
+```
+
+A. `ZeroDivisionError`  
+B. `ValueError`  
+C. `NameError`  
+D. `IndexError`
+
+### 4. O que o Traceback mostra?
+
+A. Apenas o resultado correto do programa.  
+B. O caminho de execução até o erro.  
+C. Uma lista de comandos disponíveis.  
+D. Somente os valores digitados pelo usuário.
+
+### 5. Quando o bloco `else` associado ao `try` é executado?
+
+A. Sempre.  
+B. Somente quando ocorre uma exceção.  
+C. Somente quando não ocorre uma exceção no `try`.  
+D. Apenas quando existe um `finally`.
+
+### 6. Quando o bloco `finally` é executado?
+
+A. Somente quando a entrada é válida.  
+B. Somente quando ocorre `ValueError`.  
+C. Sempre ao final da tentativa, com ou sem exceção capturada.  
+D. Nunca em notebooks.
+
+### 7. Por que é melhor escrever `except ValueError` em vez de apenas `except`?
+
+A. Porque `except ValueError` captura todos os erros.  
+B. Porque deixa claro qual problema está sendo tratado e evita esconder outras falhas.  
+C. Porque o `except` sem tipo não existe em Python.  
+D. Porque elimina a necessidade do `try`.
+
+### 8. Qual é a função do `raise`?
+
+A. Encerrar todos os laços do programa.  
+B. Criar uma função.  
+C. Gerar uma exceção de propósito.  
+D. Converter um texto em número.
+
+---
+
+## 20. Gabarito do quiz
+
+1. **C** — O erro de sintaxe viola as regras de escrita da linguagem; a exceção ocorre durante a execução.
+2. **B** — `"Python"` não pode ser convertido para um número inteiro.
+3. **A** — Não é possível dividir um número por zero.
+4. **B** — O Traceback mostra o caminho percorrido até o ponto do erro.
+5. **C** — O `else` é executado quando o `try` termina sem exceção.
+6. **C** — O `finally` é executado ao final, independentemente do resultado da tentativa.
+7. **B** — Capturar um tipo específico documenta a intenção e evita esconder outros problemas.
+8. **C** — `raise` gera uma exceção intencionalmente.
+
+---
+
+## 21. Desafio prático — Calculadora de divisão segura
+
+Crie um programa que:
+
+1. peça dois números inteiros ao usuário;
+2. tente dividir o primeiro número pelo segundo;
+3. não encerre inesperadamente se o usuário digitar texto;
+4. não encerre inesperadamente se o segundo número for zero;
+5. mostre uma mensagem específica para cada problema;
+6. mostre o resultado quando a divisão for possível;
+7. informe ao final que a operação foi encerrada.
+
+Use:
+
+- `try`;
+- `except ValueError`;
+- `except ZeroDivisionError`;
+- `else`;
+- `finally`.
+
+### Exemplos de execução
+
+Entrada válida:
+
+```text
+Digite o primeiro número: 20
+Digite o segundo número: 4
+Resultado: 5.0
+Operação encerrada.
+```
+
+Texto no lugar de número:
+
+```text
+Digite o primeiro número: vinte
+Entrada inválida. Digite somente números inteiros.
+Operação encerrada.
+```
+
+Divisão por zero:
+
+```text
+Digite o primeiro número: 20
+Digite o segundo número: 0
+Não é possível dividir por zero.
+Operação encerrada.
+```
+
+### Uma possível solução
+
+```python
+try:
+    numero1 = int(input("Digite o primeiro número: "))
+    numero2 = int(input("Digite o segundo número: "))
+    resultado = numero1 / numero2
+except ValueError:
+    print("Entrada inválida. Digite somente números inteiros.")
+except ZeroDivisionError:
+    print("Não é possível dividir por zero.")
+else:
+    print(f"Resultado: {resultado}")
+finally:
+    print("Operação encerrada.")
+```
+
+---
+
+## 22. Glossário
+
+**Erro de sintaxe:** problema causado quando o código não respeita as regras de escrita do Python.
+
+**Exceção:** problema que ocorre durante a execução de um código com sintaxe válida.
+
+**Traceback:** sequência de informações que mostra o caminho percorrido pelo programa até a exceção.
+
+**`try`:** bloco que contém o código que será tentado.
+
+**`except`:** bloco executado quando uma exceção compatível é capturada.
+
+**`else`:** bloco executado quando nenhuma exceção acontece no `try`.
+
+**`finally`:** bloco executado ao final da tentativa, ocorrendo ou não uma exceção capturada.
+
+**`raise`:** comando usado para gerar uma exceção intencionalmente.
+
+**`ValueError`:** exceção relacionada a um valor inadequado para uma operação, como `int("abc")`.
+
+**`ZeroDivisionError`:** exceção gerada por uma tentativa de divisão por zero.
+
+**`IndexError`:** exceção gerada ao acessar uma posição inexistente de uma lista ou matriz.
+
+**`NameError`:** exceção gerada ao usar um nome que não foi definido.
+
+**`TypeError`:** exceção gerada quando uma operação recebe tipos incompatíveis.
+
+**Validação:** processo de verificar se uma entrada possui o tipo e o valor esperados.
+
+**Objeto da exceção:** valor que contém informações sobre a exceção capturada, normalmente armazenado com `except ... as e`.

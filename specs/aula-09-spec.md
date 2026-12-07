@@ -1,34 +1,37 @@
-# Spec — Aula 09: A máquina do tempo do código (Git local)
+# Spec — Aula 09: Quando o programa quebra (tratamento de erros)
 
-**Conhecimentos:** 6.1 história do versionamento (CVS → SVN → Git, Linus 2005) · 6.2 `git config`, `init`, `status`, `add`, `commit`, `log` · boas mensagens · `.gitignore`
-**Ambiente:** DEV CODE · o terminal bloqueia o git, então os comandos são ensinados como conceito e a prática é feita pelo painel GitHub (abas Alterações, Commit, Histórico) · nada é instalado · sem remote/push/pull (aula 10) · sem manipulação de arquivos · **Capacidade:** 14 · Socioemocional: autogestão
-**Deck:** `slides/aula-09/index.html` (19 slides) + `py.js` (roda as versões do desafio) · **Pesquisa:** `aula-09/pesquisa-codex.md`
+**Conhecimentos:** erro de sintaxe × exceção · leitura do traceback · ValueError, ZeroDivisionError, IndexError, NameError, TypeError · `try`/`except Tipo`/`except Tipo as e`/`else`/`finally` · validação de entrada com `while True` + `try` + `break` · `raise ValueError(...)` · boas práticas
+**Ambiente:** DEV CODE · projeto Colab (só células de código; título como comentário) · nada é instalado · sem Git/GitHub e sem arquivos (decisões do professor) · **Capacidades:** 11, 12 · Socioemocional: autogestão
+**Deck:** `slides/aula-09/index.html` (21 slides) + `py.js` (mini-Python agora com `try`/`except` (tipo, tupla de tipos, `as`), `else`, `finally`, `raise`; tracebacks no formato do notebook) · **Pesquisa:** `aula-09/pesquisa-codex.md`
+**Substitui** a versão de Git local (descartada a pedido do professor em 07/12/2026).
 
 ## Roteiro do deck
 | # | id | Ideia | Interação |
 |---|---|---|---|
-| 1 | capa | A máquina do tempo do código | ilustração SVG (linha de commits) |
-| 2 | gancho | Qual é a versão que funciona? | pasta com trabalho_final_v2_agora_vai.py etc.; clicar abre o código; botão "Ver com Git" troca por 1 arquivo + 5 commits com mensagem |
-| 3 | impacto1 | E se desse para voltar no tempo? | passo |
+| 1 | capa | Quando o programa quebra | ilustração SVG (código rachado com curativo) |
+| 2 | gancho | Quebre esta calculadora! | turma digita dividendo/divisor e roda de verdade; acha os 2 jeitos de quebrar (ValueError, ZeroDivisionError) |
+| 3 | impacto1 | Todo programa pode quebrar; o bom tem plano B | passo |
 | 4 | roteiro | Agenda | — |
-| 5 | historia | CVS, SVN, Git | linha do tempo em passos |
-| 6 | areas | Pasta de trabalho, preparação, repositório | clicar no arquivo = add; mensagem + Commit cria a foto; "Editar arquivos" gera modificados |
-| 7 | quiz1 | Onde está o arquivo depois do add | quiz |
-| 8 | impacto2 | Commit é uma foto; a mensagem é a legenda | passo |
-| 9 | config | git config user.name / user.email | digitar nome/e-mail atualiza comandos e o autor do commit |
-| 10 | gitterm | Os comandos, um de cada vez | terminal simulado com estados reais (erro antes do init, untracked, staged, clean, log) |
-| 11 | mensagens | Essa mensagem ajuda? | classificar 6 mensagens ✓/✗ com placar |
-| 12 | quiz2 | Ordem add → commit | quiz |
-| 13 | painel | Cada comando tem um botão | clicar no comando destaca o lugar no painel do DEV CODE |
-| 14 | ignore | O que não vai na foto | marcar .venv/ e \_\_pycache\_\_/; .gitignore montado ao vivo |
-| 15 | quiz3 | O que vai no .gitignore | quiz |
-| 16 | pratica | Desafio único: 3 commits, 3 versões | passos + histórico clicável; cada versão roda de verdade |
-| 17 | relampago | 5 perguntas | pontuação |
-| 18 | recap | 3 ideias | — |
-| 19 | fim | Próxima: GitHub | — |
+| 5 | tipos | Quebra antes ou durante? | classificar 4 códigos em sintaxe × exceção, com o erro real |
+| 6 | trace | A mensagem de erro é uma pista | clicar nas 5 partes do traceback |
+| 7 | zoo | Os 5 erros mais comuns | botão "provocar" roda e mostra a mensagem real |
+| 8 | quiz1 | notas[3] → IndexError | quiz |
+| 9 | impacto2 | try: tente; except: plano B (airbag) | passo |
+| 10 | fluxo1 | Siga o caminho do programa | entrada 15 ou "quinze"; linhas acendem na ordem em que rodam |
+| 11 | fluxo2 | except, else e finally | 3 entradas; mostra o caminho (try → … → finally) |
+| 12 | quiz2 | try/except/else/finally com 5/0 | quiz |
+| 13 | validar | Insista até dar certo | while True + try + break rodando ao vivo |
+| 14 | raise | Provocar um erro de propósito | função sacar com raise; saque ao vivo |
+| 15 | boas | Três regras de ouro | ✗/✓ em passos |
+| 16 | terminal | Blinde a média (célula DEV CODE) | pergunta antes de rodar (try, except, finally…); traceback no formato do notebook |
+| 17 | quiz3 | Qual except pega int("dez") | quiz |
+| 18 | pratica | Desafio único: calculadora blindada | 6 passos (chefão: contar tentativas erradas); simulador roda a resposta; resposta do professor |
+| 19 | relampago | 5 perguntas | pontuação |
+| 20 | recap | 3 ideias | — |
+| 21 | fim | Próxima: projeto final | — |
 
 ## Regras aplicadas
-Sem tempos · sem instalação · termos novos apresentados na própria aula (repositório, commit, staging, .gitignore; \_\_pycache\_\_ explicado no slide) · um único desafio · gancho interativo · conferido sem sobreposição.
+Sem tempos · sem instalação · termos novos apresentados na própria aula (exceção, traceback, try, except, else, finally, raise) · um único desafio · gancho interativo · conferido sem sobreposição.
 
 ## Testes (Chrome headless)
-19 slides sem erro de JS; gancho mostra 5 commits; commit sem add é recusado; 2 commits nas áreas; config troca o autor; terminal: status antes do init dá erro, depois init → add → commit → edita → add → commit → log com 2 commits; mensagens 6/6; painel nas 5 posições; .gitignore certo com .venv/ e \_\_pycache\_\_/; desafio: versão 3 com Lia/15 → "Menor de idade", versão 1 → "Bem-vindo!"; nada fora do palco.
+21 slides sem erro de JS; gancho: 10/2 → 5.0, "dez" → ValueError, divisor 0 → ZeroDivisionError (2 troféus); tipos 4/4; traceback 5/5; os 5 erros mostram a mensagem real; fluxo1 com "quinze" pula para o except; fluxo2: 10 e 2 → try → else → finally, 10 e 0 → except ZeroDivisionError → finally, dez → except ValueError → finally; validar: "oi", "3.5", "16" → "Você tem 16 anos."; raise: 250 → "Não deu: saldo insuficiente", 30 → 70.0; célula com 7,5 → mensagem do except; desafio: dez / 10 e 0 / 10 e 4 → 2.5 e 2 tentativas erradas; nada fora do palco.
